@@ -22,13 +22,13 @@
       padding: 30px 20px;
       border-radius: 20px;
       text-align: center;
-      width: 320px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      width: 340px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      position: relative;
     }
 
     h1 {
       color: #ff4d6d;
-      margin-bottom: 10px;
     }
 
     p {
@@ -38,28 +38,28 @@
 
     .buttons {
       position: relative;
-      height: 80px;
+      height: 90px;
     }
 
     button {
-      padding: 12px 22px;
+      padding: 12px 24px;
       font-size: 16px;
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     #yesBtn {
       background: #ff4d6d;
       color: white;
-      margin-right: 10px;
     }
 
     #noBtn {
-      background: #ddd;
+      background: #eee;
       color: #333;
       position: absolute;
+      right: 0;
+      top: 0;
     }
 
     /* Popup */
@@ -70,6 +70,7 @@
       display: none;
       align-items: center;
       justify-content: center;
+      z-index: 10;
     }
 
     .popup-content {
@@ -77,8 +78,9 @@
       padding: 30px;
       border-radius: 20px;
       text-align: center;
-      width: 300px;
-      animation: pop 0.4s ease;
+      width: 320px;
+      animation: pop 0.5s ease;
+      position: relative;
     }
 
     .popup-content h2 {
@@ -87,7 +89,7 @@
 
     @keyframes pop {
       from {
-        transform: scale(0.5);
+        transform: scale(0.4);
         opacity: 0;
       }
       to {
@@ -95,27 +97,56 @@
         opacity: 1;
       }
     }
+
+    /* Celebration hearts */
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-150px) scale(1.5);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="card">
+  <div class="card" id="card">
     <h1>Hey My Love 💖</h1>
-    <p>Will you be my Valentine? 🌹</p>
+    <p>
+      I’ve been meaning to ask you something special…
+      something straight from my heart 🥺
+      I love you baby and would you be my valentine 🙄💘
+    </p>
 
-    <div class="buttons">
+    <div class="buttons" id="buttonBox">
       <button id="yesBtn">YES 💘</button>
       <button id="noBtn">NO 🙄</button>
     </div>
   </div>
 
-  <!-- Love Popup -->
+  <!-- Popup -->
   <div class="popup" id="popup">
     <div class="popup-content">
-      <h2>Yaaay 💞</h2>
+      <h2>HURRAYYYY 🎉💞</h2>
       <p>
-        You just made my heart the happiest 💖  
-        I promise to love you today, tomorrow & always 😘
+        You have no idea how much this means to me ❤️<br><br>
+        From the moment you came into my life, you brought
+        smiles I never knew I needed, happiness I didn’t
+        even know I was missing, and a love that feels calm,
+        safe, and exciting at the same time 💖<br><br>
+        Thank you for choosing me.  
+        I promise to cherish you, respect you, and love you
+        not just today, but every single day that follows 😘🌹
       </p>
       <button onclick="closePopup()" style="margin-top:15px;background:#ff4d6d;color:white;">
         Close 💕
@@ -125,28 +156,57 @@
 
   <script>
     const noBtn = document.getElementById("noBtn");
+    const box = document.getElementById("buttonBox");
     const yesBtn = document.getElementById("yesBtn");
     const popup = document.getElementById("popup");
 
-    // Move NO button randomly
-    noBtn.addEventListener("mouseover", moveButton);
-    noBtn.addEventListener("click", moveButton);
+    // Keep NO button inside the card
+    function moveNoButton() {
+      const boxRect = box.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
 
-    function moveButton() {
-      const x = Math.random() * (window.innerWidth - 100);
-      const y = Math.random() * (window.innerHeight - 50);
+      const maxX = boxRect.width - btnRect.width;
+      const maxY = boxRect.height - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
 
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
     }
 
-    // YES clicked
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
     yesBtn.addEventListener("click", () => {
       popup.style.display = "flex";
+      startCelebration();
     });
 
     function closePopup() {
       popup.style.display = "none";
+    }
+
+    // Celebration hearts
+    function startCelebration() {
+      for (let i = 0; i < 25; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
     }
   </script>
 
